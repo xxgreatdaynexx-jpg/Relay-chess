@@ -67,6 +67,10 @@ import { initAccountStorage } from './accounts.js';
 import { getConquest, initConquestStorage } from './conquest.js';
 import { getSolitro, initSolitroStorage } from './solitro.js';
 import { getRoomPersistence, initRoomStorage } from './room-store.js';
+import { initNuke, nukeAfterFlush, runNukeBoot, setNukeRestart } from './nuke.js';
+
+// The Nuke: a detonation (or an admin restore) queued by the previous process runs here, before ANY store loads its data.
+await runNukeBoot();
 
 await initLeaderboardStorage();
 await initCheckersLeaderboardStorage();
@@ -156,6 +160,7 @@ await initLocMoves({ dbUrl: cityDbUrl() }); // truck logistics: wires producers 
 await refreshFenceTriggers();
 await initConquestStorage();
 await initSolitroStorage();
+await initNuke();
 
 const port = Number(process.env.PORT) || 4317;
 
@@ -171,7 +176,7 @@ httpServer.listen(port, '0.0.0.0', () => {
  */
 let shuttingDown = false;
 const SHUTDOWN_STEP_MS = 5_000;
-async function shutdown(signal: string): Promise<void> {
+async function shutdown(signal: string, exitCode = 0): Promise<void> {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`[shutdown] ${signal}: saving tables`);
@@ -194,9 +199,12 @@ async function shutdown(signal: string): Promise<void> {
   await step('vault', () => getVault().flush());
   await step('factory', () => getFactory().flush());
   await step('mines (after factory)', () => getMines().flush());
+  await step('nuke', () => nukeAfterFlush()); // every store saved: a live nuke may now snapshot + wipe on the next boot
   httpServer.close();
   console.log('[shutdown] done');
-  process.exit(0);
+  process.exit(exitCode);
 }
 process.on('SIGTERM', () => void shutdown('SIGTERM'));
 process.on('SIGINT', () => void shutdown('SIGINT'));
+// The Nuke restarts through the same graceful shutdown (non-zero exit so the platform restarts the instance).
+setNukeRestart(() => void shutdown('nuke', 3));

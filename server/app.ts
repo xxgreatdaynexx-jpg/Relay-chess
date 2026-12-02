@@ -28,6 +28,7 @@ import { getConquest } from './conquest.js';
 import { getSolitro, solitroBoard } from './solitro.js';
 import { bootStates, reconnectMsg } from './boot-retry.js';
 import { adminRouter } from './admin.js';
+import { nukeAdminRouter } from './nuke.js';
 import { backTaxRefundRouter } from './backTaxRefund.js';
 import { trailerRouter } from './trailers.js';
 import { coopMapSummary } from './coop.js';
@@ -89,6 +90,7 @@ export async function createApp(): Promise<AppContext> {
     res.json({ ok: true, ...millionairePrelaunchView() });
   });
   app.use(adminRouter());
+  app.use(nukeAdminRouter());
   app.use(backTaxRefundRouter());
   app.use(trailerRouter());
   app.get('/api/coop', (_req, res) => { res.json({ ok: true, projects: coopMapSummary() }); });

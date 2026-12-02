@@ -30,6 +30,7 @@ import { registerWestActivities } from './westActivities.js';
 import { registerRanches } from './westRanch.js';
 import { registerFleet } from './fleet.js';
 import { registerVanity } from './vanity.js';
+import { registerNuke } from './nuke.js';
 import { registerPatronage } from './patronage.js';
 import { registerEstate } from './estateProjects.js';
 import { registerAuction } from './artAuction.js';
@@ -340,6 +341,7 @@ export function registerSockets(io: Server): void {
     registerRanches(io, socket);
     registerFleet(io, socket);
     registerVanity(io, socket);
+    registerNuke(io, socket);
     registerPatronage(io, socket);
     registerEstate(io, socket);
     registerAuction(io, socket);

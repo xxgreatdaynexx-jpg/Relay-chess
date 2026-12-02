@@ -73,6 +73,7 @@ export function BillionaireClub({ onClose, onDeed }: { onClose: () => void; onDe
             ))}
           </ul>
           <button type="button" onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PRESTIGE, { detail: 'patronage' }))}>Sponsor a plaque</button>
+          <button type="button" className="club-nuke" data-testid="club-open-nuke" onClick={() => window.dispatchEvent(new CustomEvent(OPEN_PRESTIGE, { detail: 'nuke' }))}>☢️ The Nuke · 🪙 500,000,000</button>
           <hr />
           <p>The Private Island is reached by Sovereign Megayacht, or by your own jet.</p>
           <button type="button" disabled={busy || !signedIn} onClick={() => void sail()} data-testid="club-sail-island">{trip.jet ? `🛩 Fly your ${trip.jet} to the Private Island` : '⚓ Sail to the Private Island'}</button>

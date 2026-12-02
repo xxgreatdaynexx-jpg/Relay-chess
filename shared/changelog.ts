@@ -6,6 +6,12 @@
 export interface ChangelogEntry { commit: string; at: string; title: string; bullets: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  {"commit": "", "at": "2026-12-01T19:40:00-06:00", "title": "The Nuke: a 500 million chip button that resets everyone", "bullets": [
+    "A new ☢️ Nuke tab on the Prestige Desk (also linked from the Billionaire Club) sells the Nuke for 500,000,000 chips. Buying it wipes every player's progress, including the buyer's, and everyone starts over as a brand-new player.",
+    "To buy it you have to type NUKE to confirm. The whole server then gets a 20-second countdown naming the buyer, followed by an explosion. The server restarts with a fresh world and every open page reloads by itself.",
+    "Reset for everyone: chips and wallet history, homes, farms, ranches, properties and businesses, items, skins, inventories, vehicles, mines, fishing, kitchens, space program, employees, contracts, stock holdings, market listings, leaderboards, skills and vanity titles.",
+    "Kept: account names, passwords and settings, the city government (mayor, laws, treasury and civic buildings), stock prices, the request board, chat and this changelog. Only one nuke can be in the air at a time, and QA, bot and jailed accounts can't buy it.",
+  ]},
   {"commit": "", "at": "2026-11-24T10:28:00-06:00", "title": "Regular casino tables now take bets up to 10 million", "bullets": [
     "You can now bet up to 10,000,000 chips on the regular (Classic) blackjack, roulette and Jacks or Better tables, not only at the high-limit rooms. Regular Hold'em now lets you buy in up to 10,000,000 at the same 5/10 blinds. Slots were already at 10 million. House odds and payout rates are unchanged.",
     "Next to the usual bet chips, you can still type a custom amount. High Stakes and Whale tables are still there if you want a higher minimum.",

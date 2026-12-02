@@ -6,12 +6,13 @@ import { usePanelDrag } from '@/lib/panelDrag';
 import { VANITY_FIREWORKS, VANITY_LIVERIES, VANITY_TITLES, SHOUT_MAX } from '../../../shared/vanity';
 import { PATRON_SLOTS } from '../../../shared/patronage';
 import { fleetModel } from '../../../shared/fleet';
+import { NukeShop } from './Nuke';
 
 export const OPEN_PRESTIGE = 'open-prestige-desk';
 const fmt = (n: number) => n.toLocaleString('en-US');
 const when = (t: number) => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
-type Tab = 'vanity' | 'patronage';
+type Tab = 'vanity' | 'patronage' | 'nuke';
 type Craft = { id: string; kind: string; model: string };
 type TitleRow = { id: string; equipped?: boolean };
 type LiveryRow = { id: string; liveryId: string; craftId: string | null };
@@ -72,6 +73,7 @@ export function PrestigeDesk({ onClose, initialTab = 'vanity' }: { onClose: () =
       <div className="prestige-tabs">
         <button type="button" className={tab === 'vanity' ? 'on' : ''} onClick={() => setTab('vanity')} data-testid="prestige-tab-vanity">Vanity Desk</button>
         <button type="button" className={tab === 'patronage' ? 'on' : ''} onClick={() => setTab('patronage')} data-testid="prestige-tab-patronage">City Patronage</button>
+        <button type="button" className={`prestige-tab-nuke${tab === 'nuke' ? ' on' : ''}`} onClick={() => setTab('nuke')} data-testid="prestige-tab-nuke">☢️ Nuke</button>
       </div>
 
       {tab === 'vanity' && (
@@ -156,6 +158,7 @@ export function PrestigeDesk({ onClose, initialTab = 'vanity' }: { onClose: () =
           </ul>
         </div>
       )}
+      {tab === 'nuke' && <NukeShop chips={chips} signedIn={signedIn} onBought={() => { loadVanity(); }} />}
       {msg && <small role="status" data-testid="prestige-msg">{msg}</small>}
     </MapSheet>
   );
@@ -165,7 +168,7 @@ export function PrestigeDeskHost() {
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<Tab>('vanity');
   useEffect(() => {
-    const h = (e: Event) => { setTab((e as CustomEvent<Tab>).detail === 'patronage' ? 'patronage' : 'vanity'); setOpen(true); };
+    const h = (e: Event) => { const d = (e as CustomEvent<Tab>).detail; setTab(d === 'patronage' || d === 'nuke' ? d : 'vanity'); setOpen(true); };
     window.addEventListener(OPEN_PRESTIGE, h); return () => window.removeEventListener(OPEN_PRESTIGE, h);
   }, []);
   if (!open) return null;

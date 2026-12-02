@@ -41,6 +41,7 @@ import { OceanDock } from '@/components/OceanDock';
 import { SkillsPanel } from '@/components/Skills';
 import { TournamentScreen } from '@/components/TournamentScreen';
 import { NightlyEventBanner } from '@/components/NightlyEventBanner';
+import { NukeHost } from '@/components/Nuke';
 import { TournamentPing } from '@/components/TournamentPing';
 import TrailerPopup from '@/components/TrailerPopup';
 import { tournamentFromLocation } from '@/lib/tournament';
@@ -219,6 +220,7 @@ export function App() {
       <HubSleepOverlay />
       <TopTabs />
       <NightlyEventBanner />
+      <NukeHost />
       <JailScreen />
       <VolumeControl />
       <div className="app-panels">
